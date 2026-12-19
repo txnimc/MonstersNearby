@@ -1,3 +1,5 @@
 {
-  "monstersnearby.name": "Monsters Nearby"
+  "monstersnearby.message": "You may not rest now; nearby: %s",
+  "monstersnearby.entry.many": "%s ×%s",
+  "monstersnearby.more": "+%s more"
 }

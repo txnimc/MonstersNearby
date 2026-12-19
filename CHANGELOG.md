@@ -1,5 +1,5 @@
 # Changelog
 
-## 0.1.0
+## 1.0.0
 
-- First version.
+- The monsters that keep you from sleeping are outlined, and the message above the hotbar names them.

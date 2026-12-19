@@ -1,0 +1,73 @@
+# A bed refuses the player because of monsters: they get the outline, the message names them, the outline ends.
+cmd time set 18000
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+[>=1.21.11] cmd gamerule spawn_mobs false
+[<1.21.11] cmd gamerule doMobSpawning false
+cmd difficulty easy
+cmd gamemode creative @a
+cmd tp @a 0.5 -60 0.5 -90 28
+# every advancement now, so that no "advancement made" toast covers the screenshots later
+cmd advancement grant @a everything
+cmd setblock 2 -60 0 minecraft:red_bed[part=foot,facing=east]
+cmd setblock 3 -60 0 minecraft:red_bed[part=head,facing=east]
+cmd setblock 1 -60 2 minecraft:torch
+java sleep_reset 10
+wait 200
+java mod_loaded
+
+# two zombies and a creeper behind a wall, inside the box around the bed; a skeleton 30 blocks off, outside it
+cmd fill 6 -60 -4 6 -57 4 minecraft:stone
+cmd summon zombie 8.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[90f,0f]}
+cmd summon zombie 9.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[90f,0f]}
+cmd summon creeper 8.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[90f,0f]}
+cmd summon skeleton 33.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd gamemode survival @a
+wait 20
+java sleep_outlined 0
+
+look -90 28
+wait 5
+press use
+wait 15
+java sleep_refused 1
+java sleep_outlined 3
+java sleep_message You may not rest now; nearby: Zombie x2, Creeper
+shot 01_refused
+look -90 0
+wait 10
+shot 02_outlines_through_wall
+
+# the outline ends after Highlight Seconds
+java sleep_reset 2
+look -90 28
+wait 5
+press use
+wait 15
+java sleep_refused 1
+java sleep_outlined 3
+wait 50
+java sleep_outlined 0
+shot 03_outline_ended
+
+# with the option off the game's own message stays, the outline still shows
+java sleep_message_option off
+press use
+wait 15
+java sleep_refused 2
+java sleep_outlined 3
+java sleep_message_vanilla
+shot 04_vanilla_message
+java sleep_message_option on
+
+# no monsters: the bed works, nothing is outlined
+cmd kill @e[type=!player]
+wait 60
+java sleep_reset 10
+press use
+wait 30
+java sleep_refused 0
+java sleep_outlined 0
+java sleep_sleeping
+shot 05_sleeping
